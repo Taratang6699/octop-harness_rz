@@ -19,7 +19,7 @@ class ManagedMCPClient:
     Writes are never automatically replayed.
     """
 
-    def __init__(self, connection: dict[str, Any]) -> None:
+    def __init__(self, connection: dict[str, Any], *, request_timeout: float | None = 30) -> None:
         self._connection = dict(connection)
         if self._connection.get("transport") == "stdio":
             self._connection["env"] = merge_host_stdio_env(self._connection.get("env") or {})
@@ -28,6 +28,7 @@ class ManagedMCPClient:
         self._ready: asyncio.Future[None] | None = None
         self._closed = False
         self.instructions: str | None = None
+        self._request_timeout = request_timeout
 
     async def __aenter__(self) -> ManagedMCPClient:
         try:
@@ -66,7 +67,7 @@ class ManagedMCPClient:
                     if result.cancelled():
                         continue
                     try:
-                        async with asyncio.timeout(30):
+                        async with asyncio.timeout(self._request_timeout):
                             value = await getattr(session, method)(**arguments)
                     except Exception as exc:
                         if not result.done():
@@ -95,9 +96,9 @@ class ManagedMCPClient:
         """List tool definitions with their original JSON Schemas."""
         return await self._request("list_tools")
 
-    async def call_tool(self, name: str, arguments: dict[str, Any]) -> Any:
+    async def call_tool(self, name: str, arguments: dict[str, Any], **kwargs: Any) -> Any:
         """Return the full CallToolResult, including structured content and errors."""
-        return await self._request("call_tool", name=name, arguments=arguments)
+        return await self._request("call_tool", name=name, arguments=arguments, **kwargs)
 
     async def list_resources(self, cursor: str | None = None) -> Any:
         """List resources, optionally continuing a server-provided cursor."""

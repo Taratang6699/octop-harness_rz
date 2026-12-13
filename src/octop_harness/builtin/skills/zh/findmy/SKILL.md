@@ -2,7 +2,7 @@
 name: findmy
 description: "通过 macOS 上的 FindMy.app 追踪 Apple 设备/AirTag。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: macos only
 metadata:

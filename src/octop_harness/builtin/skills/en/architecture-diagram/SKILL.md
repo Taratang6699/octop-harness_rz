@@ -2,7 +2,7 @@
 name: architecture-diagram
 description: "Dark-themed SVG architecture/cloud/infra diagrams as HTML."
 version: 1.0.0
-author: Cocoon AI (hello@cocoon-ai.com), ported by Octop
+author: Cocoon AI (hello@cocoon-ai.com), ported by 融智
 license: MIT
 dependencies: []
 compatibility: linux, macos, windows

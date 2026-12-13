@@ -2,7 +2,7 @@
 name: llm-wiki
 description: "Karpathy's LLM Wiki: 构建/查询互联 markdown 知识库。"
 version: 2.1.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:

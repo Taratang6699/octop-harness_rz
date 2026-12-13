@@ -2,7 +2,7 @@
 name: imessage
 description: "通过 macOS 上的 imsg CLI 发送和接收 iMessage/SMS。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: macos only
 metadata:

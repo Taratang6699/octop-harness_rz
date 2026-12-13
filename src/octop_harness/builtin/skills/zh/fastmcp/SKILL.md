@@ -2,7 +2,7 @@
 name: fastmcp
 description: "使用 FastMCP 在 Python 中构建、测试、检查和部署 MCP 服务器。当创建新的 MCP 服务器、将 API 或数据库包装为 MCP 工具、暴露资源或提示，或为 Claude Code、Cursor 或 HTTP 部署准备 FastMCP 服务器时使用。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from octop_harness.init import InitResult, init_workspace
     from octop_harness.manager import AgentEntry, HarnessAgentManager
     from octop_harness.mcp_client import ManagedMCPClient
+    from octop_harness.mcp_sessions import MCPToolSessions
     from octop_harness.observability.logging import (
         current_log_file,
         default_log_dir,
@@ -31,6 +32,7 @@ if TYPE_CHECKING:
     from octop_harness.usage import AuxUsageEvent
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
+    "MCPToolSessions": ("octop_harness.mcp_sessions", "MCPToolSessions"),
     "ManagedMCPClient": ("octop_harness.mcp_client", "ManagedMCPClient"),
     "AgentEntry": ("octop_harness.manager", "AgentEntry"),
     "HarnessAgentManager": ("octop_harness.manager", "HarnessAgentManager"),
@@ -70,6 +72,7 @@ __all__ = [
     "HarnessAgentConfig",
     "HarnessAgentManager",
     "InitResult",
+    "MCPToolSessions",
     "ManagedMCPClient",
     "MediaGenerationConfig",
     "MediaProviderConfig",

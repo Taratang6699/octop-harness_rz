@@ -2,7 +2,7 @@
 name: systematic-debugging
 description: "4 阶段根因调试：在修复之前理解 bug。"
 version: 1.1.0
-author: Octop (adapted from obra/superpowers)
+author: 融智 (adapted from obra/superpowers)
 license: MIT
 compatibility: linux, macos, windows
 metadata:

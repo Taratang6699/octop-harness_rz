@@ -2,7 +2,7 @@
 name: watchers
 description: "轮询 RSS、JSON API 和 GitHub，带水位线去重。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos
 metadata:
