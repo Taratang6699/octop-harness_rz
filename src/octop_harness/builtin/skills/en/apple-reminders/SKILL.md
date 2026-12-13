@@ -6,7 +6,7 @@ description: |
   "提醒我" with phone sync, or adding personal todos with due dates. macOS only.
   Skip in-chat reminders and calendar events.
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: macos only — requires Reminders.app and remindctl CLI
 metadata:

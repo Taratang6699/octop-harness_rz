@@ -549,3 +549,7 @@ that emits `InboundMessage.allowed_tools` and an Octop version that forwards it.
 The Octop release must upgrade both SDKs; older gateways silently lack the field,
 while older harness versions reject the new request parameter. Source integration
 tests are distinct from acceptance with the released, locked dependency set.
+
+## Rongzhi persistent MCP sessions
+
+Use `MCPToolSessions` with a conversation scope and await `aclose()` on invalidation or shutdown. Calls are isolated by user, agent and conversation; failed calls are not replayed.

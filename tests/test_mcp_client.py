@@ -22,7 +22,7 @@ async def test_stateful_stdio_session_resources_and_close() -> None:
     )
     async with client:
         tools = await client.get_tools()
-        assert {t.name for t in tools.tools} == {"collect", "confirm"}
+        assert {t.name for t in tools.tools} == {"collect", "confirm", "disconnect"}
         await asyncio.create_task(client.call_tool("collect", {"title": "demo"}))
         result = await asyncio.create_task(client.call_tool("confirm", {}))
         assert not result.isError

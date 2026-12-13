@@ -42,6 +42,7 @@ from octop_harness.memory.policy import (
     manual_documents_locked,
     memory_system_prompt,
     render_memory_policy_prompt,
+    render_reply_language_prompt,
 )
 from octop_harness.middleware.bootstrap import BootstrapMiddleware, bootstrap_marker_exists
 from octop_harness.middleware.checkpoint_ts import CheckpointTsMiddleware
@@ -2064,6 +2065,8 @@ class HarnessAgent:
             )
             + "\n\n"
             + render_slash_skill_prompt(language=cfg.language)
+            + "\n\n"
+            + render_reply_language_prompt(language=cfg.language)
         ).strip()
         resolved_subagents = cast("list[SubAgent | CompiledSubAgent]", self._resolve_subagents(parent_tools=tools))
         if resolved_subagents:

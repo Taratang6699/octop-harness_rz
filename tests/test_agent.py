@@ -22,7 +22,7 @@ import pytest
 from octop_harness.agent import HarnessAgent
 from octop_harness.backends.workspace import DEFAULT_MEMORY_FILES
 from octop_harness.config import HarnessAgentConfig, ModelConfig, ProviderConfig
-from octop_harness.memory.policy import render_memory_policy_prompt
+from octop_harness.memory.policy import render_memory_policy_prompt, render_reply_language_prompt
 from octop_harness.middleware.bootstrap import BOOTSTRAP_FILENAME, BOOTSTRAPPED_MARKER
 from octop_harness.middleware.skill_filter import render_slash_skill_prompt
 from octop_harness.observability.logging import _HANDLER_NAME, _log_agent_id
@@ -1820,6 +1820,20 @@ class TestAgentVisibleWorkspaceDir:
         assert render_slash_skill_prompt(language=cfg.language) in prompt
         assert render_memory_policy_prompt(language=cfg.language, memory_enabled=False) in prompt
         assert "SKILL.md" in prompt
+
+    @pytest.mark.parametrize("language", ["zh", "en"])
+    def test_reply_language_rule_survives_empty_workspace_memory(
+        self,
+        cfg: HarnessAgentConfig,
+        mock_model_factory: Callable[[], Any],
+        stub_create_deep_agent: Any,
+        language: str,
+    ) -> None:
+        empty = replace(cfg, memory=(), memory_enabled=False, language=language)
+        with mock_model_factory(), stub_create_deep_agent as create:
+            HarnessAgent(empty)
+            prompt = create.call_args.kwargs["system_prompt"]
+        assert prompt.endswith(render_reply_language_prompt(language=language))
 
     def test_compiled_system_prompt_uses_memory_save_when_memory_is_on(
         self,

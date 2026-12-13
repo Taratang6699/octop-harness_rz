@@ -142,7 +142,7 @@ def build_env_file_tools(workspace: BackendWorkspace) -> list[StructuredTool]:
                 "With merge=true, existing keys are preserved; removed keys are dropped. "
                 "Use this to persist credentials/config safely inside the workspace. "
                 "Written keys are injected into subsequent shell/sandbox execute "
-                "(and ACP spawns); they do not replace Octop process-wide env."
+                "(and ACP spawns); they do not replace 融智 process-wide env."
             ),
         ),
     ]
