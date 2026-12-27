@@ -339,7 +339,7 @@ def build_desktop_screenshot_tool(workspace: BackendWorkspace) -> Any:
 
         if not isinstance(block, dict):  # pragma: no cover - defensive
             return f"Error: send_file_to_user returned non-dict: {type(block).__name__}"
-        # Prefer workspace-relative outbound path so Octop media pipeline
+        # Prefer workspace-relative outbound path so 融智 media pipeline
         # recognizes the file without re-importing / copying.
         block["path"] = fragment
         return block

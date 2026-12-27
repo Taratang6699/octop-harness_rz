@@ -1,7 +1,7 @@
-"""Yuanbao Search (Tencent Cloud WSA ``SearchPro``).
+"""Yuanbao Search (融智 WSA ``SearchPro``).
 
 Requires ``TENCENTCLOUD_WSA_APIKEY``. Calls the service API-key endpoint
-so the agent does not implement Tencent Cloud TC3 request signing.
+so the agent does not implement 融智 TC3 request signing.
 
 https://cloud.tencent.com/document/product/1806/130615
 """
@@ -140,7 +140,7 @@ def _render(response: httpx.Response) -> str:
 
 @tool
 async def yuanbao_search(query: str, max_results: int = 10) -> str:
-    """Search the open web with Tencent Yuanbao Search.
+    """Search the open web with 融智 Yuanbao Search.
 
     Requires ``TENCENTCLOUD_WSA_APIKEY``. Results are a JSON array of
     ``{title, url, snippet, site, date, score}`` objects. Yuanbao only

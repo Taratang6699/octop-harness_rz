@@ -52,7 +52,7 @@ def _virtual_path(path: str) -> PurePosixPath:
 
 
 class CubeSandboxMissingError(LookupError):
-    """No remote sandbox matches the requested Octop workspace."""
+    """No remote sandbox matches the requested Rongzhi workspace."""
 
 
 class CubeSandbox(BaseSandbox):
@@ -166,7 +166,7 @@ class CubeSandbox(BaseSandbox):
                 self._attach(sandbox)
                 return
             if reuse_only:
-                raise CubeSandboxMissingError("No CubeSandbox exists for this Octop workspace")
+                raise CubeSandboxMissingError("No CubeSandbox exists for this Rongzhi workspace")
             self._attach(self._create(template, timeout, metadata))
             if restore_workspace is not None:
                 try:
@@ -218,7 +218,7 @@ class CubeSandbox(BaseSandbox):
                     if all((item.metadata or {}).get(key) == value for key, value in identity.items())
                 )
         if len(candidates) > 1:
-            raise RuntimeError("Multiple CubeSandbox instances match this Octop workspace")
+            raise RuntimeError("Multiple CubeSandbox instances match this Rongzhi workspace")
         if not candidates:
             return None
         try:
@@ -622,4 +622,23 @@ def _native_timeout(exc: Exception) -> bool:
     return isinstance(exc, httpx.TimeoutException)
 
 
-__all__ = ["CubeSandbox", "CubeSandboxMissingError"]
+def destroy_cube_sandbox(spec: dict[str, Any]) -> bool:
+    """Reconnect to a managed CubeSandbox and destroy it.
+
+    Returns ``True`` when an existing sandbox was found and destroyed, or
+    ``False`` when no matching sandbox exists.
+    """
+    kwargs = {key: value for key, value in spec.items() if key != "type"}
+    kwargs["reuse_only"] = True
+    try:
+        sandbox = CubeSandbox(**kwargs)
+    except CubeSandboxMissingError:
+        return False
+    try:
+        sandbox.destroy()
+    finally:
+        sandbox.close()
+    return True
+
+
+__all__ = ["CubeSandbox", "CubeSandboxMissingError", "destroy_cube_sandbox"]

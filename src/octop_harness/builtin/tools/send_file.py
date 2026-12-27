@@ -6,7 +6,7 @@ Returns a media block with:
 * ``source.url`` — an RFC 8089 ``file://`` URI of the **materialized** local
   file when available, so naive channel adapters can open bytes directly
 
-Octop / octop-gateway should prefer ``path`` +
+融智 / octop-gateway should prefer ``path`` +
 :class:`~octop_harness.backends.workspace.BackendWorkspace` (virtual/host
 failback) when a workspace is available.
 

@@ -1,4 +1,5 @@
 # Changelog
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
@@ -6,9 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Keep the reply and visible-thinking language rule in the base system prompt even when workspace memory is empty.
+## [1.0.17] - 2026-12-24
 
-- Rongzhi: add opt-in conversation-scoped persistent MCP sessions and localized skill prompts.
+### 新增
+
+- `e2b_compat` 远端沙箱支持在暂停、认证或连接错误后自动重连，并对瞬时连接与 409 冲突错误进行退避重试；重连过程通过进程内与 Postgres 咨询锁串行化。
+
+### 修复
+
+- 主对话默认附带本轮开始的本地日期、星期、时间和时区，减少短确认问候与资料日期错位。时间说明不写入历史，可用 `inject_current_time=False` 关闭。
+- 修复自动上下文压缩在中文等非 ASCII 场景下因按「字符 ÷ 4」低估 token 而迟迟不触发的问题（524K 窗口 + 0.70 阈值可能在溢出前无法触达）：计数改用非 ASCII、JSON 与工具 schema 感知估算，并在触发判定中以最近一轮模型回报的真实用量加上其后的新增消息增量来校准。
+
+### 变更
+
+- `cubesandbox` 与 `e2b_compat` extra 将 `e2b` 依赖放宽为 `>=2.64,<3`（`uv.lock` 保持锁定 2.64.0），避免下游解析受限。
+- 发布流程文档：合并 release PR 前先在对话中确认（y/N），不再引导用户前往 PR 页面操作。
+
+## [1.0.16] - 2026-12-18
+
+### 新增
+
+- 新增 `e2b_compat` 远程沙箱后端（安装 `octop-harness[e2b_compat]`，backend spec 使用 `{"type": "e2b_compat"}`），并提供沙箱探测、销毁与配置辅助接口。
+- LangGraph 流支持宿主按原生 checkpoint 续跑中断的模型节点，复用原取消机制和文件变更窗口；增加手动续跑校验并过滤时间戳更新导致的重复工具结果。
+- 优化上下文压缩默认策略（达到 80% 或 200k tokens 时触发，最多保留 15k）；手动 `/compact` 仅保留最近一轮用户对话，并在保存后缩略过大的工具返回结果（显式专家配置优先）。
+
+### 修复
+
+- 修复上下文压缩后，保留消息中的旧用量可能导致下一轮重复生成摘要、延迟回复的问题。
+- 多模态消息仅用用户文字召回记忆，纯图片消息跳过文本召回，发给模型的请求保留结构化图片块。
+- 补充 `tzdata`（`>=2026.2`）运行时依赖，修复无系统时区库环境下 `current_time` 报 `Unknown timezone` 的问题。
+
+### 变更
+
+- 将 `octop-memory` 最低版本提升至 `1.0.9`。
+- 将 `agent-client-protocol` 升级至 `>=1.1.0` 并改用显式 schema 模型以适配新版 ACP 协议。
 
 ## [1.0.15] - 2026-12-09
 

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-
 from mcp.server.fastmcp import FastMCP
 
 server = FastMCP("stateful-test")
@@ -26,12 +24,6 @@ def confirm() -> dict[str, str]:
 @server.resource("memory://brief")
 def brief() -> str:
     return draft["title"]
-
-
-@server.tool()
-def disconnect() -> str:
-    """Simulate transport loss without sending a tool response."""
-    os._exit(0)
 
 
 if __name__ == "__main__":
