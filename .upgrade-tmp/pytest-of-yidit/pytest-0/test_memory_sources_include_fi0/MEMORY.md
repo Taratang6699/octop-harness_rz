@@ -1,1 +1,0 @@
-new manual memory
