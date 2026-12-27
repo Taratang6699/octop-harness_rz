@@ -91,3 +91,7 @@ sessions/
 # Logs
 *.log
 logs/
+
+.upgrade-tmp/
+.upgrade-uv-cache/
+.upgrade-venv/
