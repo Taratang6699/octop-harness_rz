@@ -99,7 +99,7 @@ Optional UI metadata (`metadata.octop.label.{zh,en}` and
 **builtin** skills should include both locales. Keep `label` natural and
 short; keep `summary` one sentence and clearly shorter than the trigger
 `description`. Put emoji under `metadata.harness` (or `metadata.octop`
-for Octop-only skills); do not copy emoji into both namespaces.
+for 融智-only skills); do not copy emoji into both namespaces.
 
 ### Three-level loading (progressive disclosure)
 

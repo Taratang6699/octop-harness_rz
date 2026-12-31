@@ -2,7 +2,7 @@
 name: watchers
 description: Poll RSS, JSON APIs, and GitHub with watermark dedup.
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos
 metadata:
@@ -87,7 +87,7 @@ python _builtin_skills/watchers/scripts/watch_http_json.py \
 
 ## Periodic runs
 
-octop-harness has no built-in cron. Options:
+The 融智 runtime does not include a built-in cron scheduler. Options:
 
 1. **Ad-hoc** — run a watcher when the user asks; summarize stdout if non-empty.
 2. **OS cron / launchd** — schedule the same `python _builtin_skills/watchers/scripts/...` command on the host.

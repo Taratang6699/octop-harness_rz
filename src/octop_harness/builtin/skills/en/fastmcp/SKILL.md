@@ -2,7 +2,7 @@
 name: fastmcp
 description: Build, test, inspect, install, and deploy MCP servers with FastMCP in Python. Use when creating a new MCP server, wrapping an API or database as MCP tools, exposing resources or prompts, or preparing a FastMCP server for Claude Code, Cursor, or HTTP deployment.
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:
@@ -33,11 +33,11 @@ Use this skill when the task is to:
 - create a new MCP server in Python
 - wrap an API, database, CLI, or file-processing workflow as MCP tools
 - expose resources or prompts in addition to tools
-- smoke-test a server with the FastMCP CLI before wiring it into octop-harness or another MCP client
+- smoke-test a server with the FastMCP CLI before wiring it into the 融智 runtime or another MCP client
 - install a server into Claude Code, Claude Desktop, Cursor, or a similar MCP client
 - prepare a FastMCP server repo for HTTP deployment
 
-Use the `mcporter` skill when the server already exists and only needs CLI access. For octop-harness runtime integration, add the server to `mcp_server_configs` in your agent config.
+Use the `mcporter` skill when the server already exists and only needs CLI access. For 融智 runtime integration, add the server to `mcp_server_configs` in your agent config.
 
 ## Prerequisites
 
@@ -178,7 +178,7 @@ fastmcp install cursor acme_server.py -e .
 
 Use `fastmcp discover` to inspect named MCP servers already configured on the machine.
 
-When the goal is octop-harness integration, add the server to `mcp_server_configs` in your deployment config, or keep using FastMCP CLI commands during development until the interface stabilizes.
+When the goal is 融智 integration, add the server to `mcp_server_configs` in your deployment config, or keep using FastMCP CLI commands during development until the interface stabilizes.
 
 ### 7. Deploy After the Local Contract Is Stable
 
@@ -296,7 +296,7 @@ fastmcp call server.py your_tool_name --json
 
 This usually exposes naming mismatches, missing required arguments, or non-serializable return values.
 
-### octop-harness cannot see the deployed server
+### The 融智 runtime cannot see the deployed server
 
 The server-building part may be correct while the agent MCP config is not. Add the server to `mcp_server_configs` and restart the agent process.
 

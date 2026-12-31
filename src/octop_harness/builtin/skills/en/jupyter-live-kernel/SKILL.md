@@ -2,7 +2,7 @@
 name: jupyter-live-kernel
 description: "Iterative Python via live Jupyter kernel (hamelnb)."
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:

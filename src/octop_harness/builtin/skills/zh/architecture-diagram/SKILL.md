@@ -2,7 +2,7 @@
 name: architecture-diagram
 description: "暗色主题的 SVG 架构/云/基础设施图表，输出为 HTML。"
 version: 1.0.0
-author: Cocoon AI (hello@cocoon-ai.com), ported by Octop
+author: Cocoon AI (hello@cocoon-ai.com), ported by 融智
 license: MIT
 dependencies: []
 compatibility: linux, macos, windows

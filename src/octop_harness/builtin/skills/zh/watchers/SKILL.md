@@ -2,7 +2,7 @@
 name: watchers
 description: "轮询 RSS、JSON API 和 GitHub，带水位线去重。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos
 metadata:
@@ -86,7 +86,7 @@ python _builtin_skills/watchers/scripts/watch_http_json.py \
 
 ## 周期性运行
 
-octop-harness 没有内置 cron。选项：
+融智没有内置 cron 调度器。选项：
 
 1. **临时性**——用户询问时运行监视器；如果 stdout 非空则总结
 2. **OS cron / launchd**——在主机上调度相同的 `python _builtin_skills/watchers/scripts/...` 命令

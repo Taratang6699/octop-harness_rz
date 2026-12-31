@@ -76,7 +76,7 @@ metadata:
 
 `name` 和 `description` 仍是 Agent Skills 契约：`name` 是稳定 slug，`description` 是模型每轮看到的**触发**文案。不要为了适配卡片而缩短 `description`。
 
-可选 UI 元数据（`metadata.octop.label.{zh,en}` 与 `metadata.octop.summary.{zh,en}`）只给目录和卡片用。新建**内置**技能应同时写上两种语言。`label` 要自然简短；`summary` 是一句话，且明显短于触发用的 `description`。emoji 放在 `metadata.harness`（Octop 专用技能可放在 `metadata.octop`）；不要把 emoji 复制到两个命名空间。
+可选 UI 元数据（`metadata.octop.label.{zh,en}` 与 `metadata.octop.summary.{zh,en}`）只给目录和卡片用。新建**内置**技能应同时写上两种语言。`label` 要自然简短；`summary` 是一句话，且明显短于触发用的 `description`。emoji 放在 `metadata.harness`（融智专用技能可放在 `metadata.octop`）；不要把 emoji 复制到两个命名空间。
 
 ## 渐进式披露
 
@@ -89,4 +89,4 @@ Skill 只在需要时加载。把最关键的触发说明放在 `description` �
 
 ## 发布
 
-Skill 可以通过 ``install-skill`` 技能打包分享，或直接提交到 octop-harness 仓库的 ``builtin/skills/`` 目录。
+Skill 可以通过 ``install-skill`` 技能打包分享，或直接提交到融智项目仓库的 ``builtin/skills/`` 目录。

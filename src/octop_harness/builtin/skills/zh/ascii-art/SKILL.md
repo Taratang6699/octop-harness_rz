@@ -2,7 +2,7 @@
 name: ascii-art
 description: "ASCII 艺术：pyfiglet、cowsay、boxes、图像转 ASCII。"
 version: 4.0.0
-author: 0xbyt4, Octop
+author: 0xbyt4, 融智
 license: MIT
 dependencies: []
 compatibility: linux, macos, windows

@@ -2,7 +2,7 @@
 name: ocr-and-documents
 description: "从 PDF/扫描件中提取文本（pymupdf、marker-pdf）。"
 version: 2.3.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:

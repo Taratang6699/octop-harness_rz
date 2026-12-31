@@ -16,7 +16,7 @@ metadata:
 
 # 使用工作区
 
-你在一个由 octop-harness 文件系统工具（`ls`、`read_file`、`write_file`、`edit_file`、`glob`、`grep`）支撑的**虚拟工作区**中操作。将这个工作区视为任何产生制品或跨越多次对话的任务的**长期记忆**。
+你在一个由融智文件系统工具（`ls`、`read_file`、`write_file`、`edit_file`、`glob`、`grep`）支撑的**虚拟工作区**中操作。将这个工作区视为任何产生制品或跨越多次对话的任务的**长期记忆**。
 
 ## 何时使用工作区
 

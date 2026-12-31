@@ -2,7 +2,7 @@
 name: jupyter-live-kernel
 description: "通过实时 Jupyter kernel 进行交互式 Python（hamelnb）。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:

@@ -2,7 +2,7 @@
 name: fastmcp
 description: "使用 FastMCP 在 Python 中构建、测试、检查和部署 MCP 服务器。当创建新的 MCP 服务器、将 API 或数据库包装为 MCP 工具、暴露资源或提示，或为 Claude Code、Cursor 或 HTTP 部署准备 FastMCP 服务器时使用。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: linux, macos, windows
 metadata:
@@ -33,11 +33,11 @@ prerequisites:
 - 在 Python 中创建新的 MCP 服务器
 - 将 API、数据库、CLI 或文件处理工作流包装为 MCP 工具
 - 除了工具外还暴露资源或提示
-- 在将服务器接入 octop-harness 或另一个 MCP 客户端之前，使用 FastMCP CLI 进行冒烟测试
+- 在将服务器接入融智或另一个 MCP 客户端之前，使用 FastMCP CLI 进行冒烟测试
 - 将服务器安装到 Claude Code、Claude Desktop、Cursor 或类似的 MCP 客户端
 - 为 HTTP 部署准备 FastMCP 服务器仓库
 
-当服务器已存在且只需要 CLI 访问时，使用 `mcporter` 技能。对于 octop-harness 运行时集成，将服务器添加到你的代理配置中的 `mcp_server_configs`。
+当服务器已存在且只需要 CLI 访问时，使用 `mcporter` 技能。对于融智运行时集成，将服务器添加到你的代理配置中的 `mcp_server_configs`。
 
 ## 先决条件
 
@@ -178,7 +178,7 @@ fastmcp install cursor acme_server.py -e .
 
 使用 `fastmcp discover` 检查计算机上已配置的命名 MCP 服务器。
 
-当目标是 octop-harness 集成时，将服务器添加到你的部署配置中的 `mcp_server_configs`，或在接口稳定之前继续使用 FastMCP CLI 命令进行开发。
+当目标是融智集成时，将服务器添加到你的部署配置中的 `mcp_server_configs`，或在接口稳定之前继续使用 FastMCP CLI 命令进行开发。
 
 ### 7. 本地契约稳定后部署
 
@@ -296,7 +296,7 @@ fastmcp call server.py your_tool_name --json
 
 这通常暴露命名不匹配、缺少必需参数或不可序列化的返回值。
 
-### octop-harness 无法看到部署的服务器
+### 融智运行时无法看到部署的服务器
 
 服务器构建部分可能是正确的，而代理 MCP 配置不是。将服务器添加到 `mcp_server_configs` 并重新启动代理进程。
 

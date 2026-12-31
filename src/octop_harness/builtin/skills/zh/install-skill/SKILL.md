@@ -30,7 +30,7 @@ metadata:
 
 一个帮助代理安装、列出、更新和移除工作区中其他 Skill 的 Skill。
 
-Skill 位于 ``{workspace}/skills/<skill-name>/``，并在下一次代理会话中由 deepagents skills 中间件自动发现。随 ``octop-harness`` 内置的 Skill 位于 ``{workspace}/_builtin_skills/``，并且**不得**直接编辑——它们会在每次 ``HarnessAgent.init()`` 调用时被擦除并重新同步。
+Skill 位于 ``{workspace}/skills/<skill-name>/``，并在下一次代理会话中由 deepagents skills 中间件自动发现。融智内置的 Skill 位于 ``{workspace}/_builtin_skills/``，并且**不得**直接编辑——它们会在每次 ``HarnessAgent.init()`` 调用时被擦除并重新同步。
 
 ## 我们支持的来源
 

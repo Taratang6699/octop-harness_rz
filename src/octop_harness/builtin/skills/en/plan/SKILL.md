@@ -5,7 +5,7 @@ description: |
   Bite-sized tasks, exact paths, complete code. Trigger when the user wants a plan
   instead of implementation.
 version: 2.0.0
-author: Octop (writing-craft adapted from obra/superpowers)
+author: 融智 (writing-craft adapted from obra/superpowers)
 license: MIT
 compatibility: linux, macos, windows
 metadata:

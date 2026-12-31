@@ -2,7 +2,7 @@
 name: excalidraw
 description: "手绘 Excalidraw JSON 图表（架构图、流程图、序列图）。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 dependencies: []
 compatibility: linux, macos, windows
@@ -43,7 +43,7 @@ metadata:
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "octop-harness",
+  "source": "融智",
   "elements": [ ...你的元素数组... ],
   "appState": {
     "viewBackgroundColor": "#ffffff"

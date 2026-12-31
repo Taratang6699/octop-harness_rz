@@ -4,7 +4,7 @@ description: |
   仅计划模式——在 `plans/` 下编写可执行的 markdown 计划，不执行。
   当用户输入 /plan 或明确要求计划而非实现时触发。
 version: 2.0.0
-author: Octop (writing-craft adapted from obra/superpowers)
+author: 融智 (writing-craft adapted from obra/superpowers)
 license: MIT
 compatibility: linux, macos, windows
 metadata:

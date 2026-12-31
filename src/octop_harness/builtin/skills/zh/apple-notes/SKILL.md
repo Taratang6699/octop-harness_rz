@@ -2,7 +2,7 @@
 name: apple-notes
 description: "通过 memo CLI 管理 Apple Notes：创建、搜索、编辑。"
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: macos only
 metadata:

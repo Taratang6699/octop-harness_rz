@@ -6,7 +6,7 @@ description: |
   需要手机同步的"提醒我"或添加带截止日期的个人待办事项时触发。macOS only。
   用户需要聊天内的定时提醒或日历事件时跳过。
 version: 1.0.0
-author: Octop
+author: 融智
 license: MIT
 compatibility: macos only — requires Reminders.app and remindctl CLI
 metadata:
